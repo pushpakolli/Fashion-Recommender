@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    padding-bottom: 70px;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    background-color: #111111;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: #C9A24D;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #C9A24D;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: #111111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+/* ---------- FORM ---------- */
+input, button {
+    padding: 12px;
+    width: 300px;
+    margin: 10px;
+    border: 1px solid #111111;
+}
+
+button {
+    background-color: #111111;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #C9A24D;
+    color: #111111;
+}
+
+/* ---------- IMAGES ---------- */
+.image-grid img {
+    width: 220px;
+    height: 260px;
+    margin: 10px;
+    object-fit: cover;
+    border: 3px solid #111111;
+}

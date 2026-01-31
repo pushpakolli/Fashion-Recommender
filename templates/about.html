@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Fashionist</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== SAME CSS – UNCHANGED ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: url("https://images.unsplash.com/photo-1483985988355-763728e1935b") no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    color:#e5e7eb;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    background:rgba(17,24,39,0.85);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:26px;
+    font-weight:800;
+    color:#fff;
+}
+
+.logo img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.nav-links a{
+    color:#e5e7eb;
+    text-decoration:none;
+    font-weight:500;
+    font-size:16px;
+}
+
+.nav-links a.active{
+    color:#60a5fa;
+}
+
+.nav-btn{
+    padding:8px 22px;
+    border-radius:20px;
+    border:1px solid #60a5fa;
+    color:#60a5fa;
+}
+
+.about-wrapper{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:140px 20px 80px;
+}
+
+.about-card{
+    max-width:900px;
+    background:rgba(0,0,0,0.6);
+    border-radius:30px;
+    padding:60px;
+    box-shadow:0 40px 90px rgba(0,0,0,0.6);
+}
+
+.about-card h1{
+    font-size:36px;
+    margin-bottom:25px;
+    color:#60a5fa;
+}
+
+.about-card p{
+    font-size:17px;
+    line-height:1.9;
+    color:#e5e7eb;
+    margin-bottom:22px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:35px;
+}
+
+.feature-box{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.feature-box i{
+    font-size:32px;
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+.feature-box h3{
+    font-size:18px;
+    margin-bottom:10px;
+    color:#ffffff;
+}
+
+.feature-box p{
+    font-size:14px;
+    color:#e5e7eb;
+}
+
+.modern-footer{
+    background:rgba(17,24,39,0.85);
+    padding:45px 80px 20px;
+}
+.footer-content{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:40px;
+}
+.footer-left h2{
+    color:#fff;
+    font-size:24px;
+    margin-bottom:10px;
+}
+.footer-left p{
+    color:#cbd5e1;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+.footer-socials{
+    display:flex;
+    gap:15px;
+}
+.footer-socials a{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#000;
+    transition:0.3s;
+}
+.footer-socials a:hover{
+    background:#60a5fa;
+    color:#fff;
+}
+.footer-center{
+    text-align:center;
+}
+.footer-center h3,
+.footer-right h3{
+    color:#fff;
+    margin-bottom:12px;
+}
+.footer-center a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:14px;
+    margin-bottom:8px;
+}
+.footer-center a:hover{
+    color:#60a5fa;
+}
+.footer-right p{
+    color:#cbd5e1;
+    font-size:14px;
+}
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #222;
+    font-size:13px;
+    color:#999;
+}
+.footer-bottom span{
+    color:#60a5fa;
+    font-weight:600;
+}
+
+/* ===== ONLY ADDED ANIMATION CSS ===== */
+
+.feature-box{
+    opacity:0;
+    transform:translateY(40px) scale(0.95);
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        box-shadow 0.3s ease,
+        border 0.3s ease;
+}
+
+.feature-box.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.feature-box:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 40px rgba(96,165,250,0.35);
+    border:1px solid rgba(96,165,250,0.6);
+}
+
+.feature-box i{
+    transition:transform 0.4s ease;
+}
+
+.feature-box:hover i{
+    transform:scale(1.25) rotate(6deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="static/fashion pic.png" alt="Fashionist Logo">
+        FASHIONIST
+    </div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about" class="active">About</a>
+        <a href="/index">Recommend</a>
+        <a href="/contact">Contact</a>
+        <a href="/wish">Wishlist</a>
+        <a href="/login" class="nav-btn">Login</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="about-wrapper">
+    <div class="about-card">
+
+        <h1>How Fashionist Works</h1>
+
+        <p>
+            Fashionist is designed to deliver a smooth, intelligent, and personalized fashion
+            discovery experience. Below is a step-by-step walkthrough of how users interact
+            with the platform.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-box">
+                <i class="fas fa-user-plus"></i>
+                <h3>Step 1: Create an Account</h3>
+                <p>Begin your journey by creating a secure account.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-right-to-bracket"></i>
+                <h3>Step 2: Login Securely</h3>
+                <p>Log in to access personalized recommendations.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-magnifying-glass"></i>
+                <h3>Step 3: Discover Your Style</h3>
+                <p>Search outfits using keywords or images.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-heart"></i>
+                <h3>Step 4: Add to Wishlist</h3>
+                <p>Save items you love for later.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-bookmark"></i>
+                <h3>Step 5: Manage Wishlist</h3>
+                <p>Review or remove items anytime.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3>Step 6: Contact & Support</h3>
+                <p>Reach out for feedback or help.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="modern-footer">
+    <div class="footer-content">
+        <div class="footer-left">
+            <h2>FASHIONIST</h2>
+            <p>AI-powered fashion recommender.</p>
+        </div>
+        <div class="footer-center">
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/index">Recommend</a>
+        </div>
+        <div class="footer-right">
+            <h3>Contact Us</h3>
+            <p>Email: admin@gmail.com</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== ONLY ADDED ANIMATION JS ===== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll(".feature-box");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add("show");
+                }, index * 150);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+});
+</script>
+
+</body>
+</html>
